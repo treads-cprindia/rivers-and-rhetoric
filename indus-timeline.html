@@ -947,6 +947,13 @@ button:hover { background: #111; }
     .affil .affil-treads img { height: 25px; }
     .back-link { top: calc(38px + env(safe-area-inset-top, 0px)); }
 }
+
+/* ===== MOBILE FIXES (<= 820px only; laptop/PC untouched) ===== */
+@media (max-width: 820px) {
+    /* Reserve a strip under the scroller for the bottom country label so cards never run underneath it */
+    .h-scroller { margin-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+    .h-below { padding-bottom: 12px; }
+}
 </style>
 </head>
 
@@ -3030,6 +3037,7 @@ button:hover { background: #111; }
 /* Copy the cover photo into a real element so mobile can show it uncropped */
 (function(){
   var h = document.querySelector('.hero-section'); if (!h) return;
+  if (h.querySelector('.hero-photo')) return; // cover photo element already in the HTML
   var bg = getComputedStyle(h, '::before').backgroundImage;
   if (!bg || bg === 'none') return;
   h.style.setProperty('--hero-img', bg);

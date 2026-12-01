@@ -888,6 +888,18 @@ button:hover { background: #111; }
     .back-link { top: calc(38px + env(safe-area-inset-top, 0px)); }
     .hero-section { padding-top: 76px; }
 }
+
+/* ===== MOBILE FIXES (<= 820px only; laptop/PC untouched) ===== */
+@media (max-width: 820px) {
+    /* Reserve a strip under the scroller for the bottom country label so cards never run underneath it */
+    .h-scroller { margin-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+    .h-below { padding-bottom: 12px; }
+    /* Photo row: let the hero content take the screen width so the three photos scroll sideways instead of overflowing and getting clipped */
+    .hero-content { width: 100%; min-width: 0; padding: 0; }
+    .hero-album { width: 100%; max-width: 100%; min-width: 0; }
+    .export-title, .hero-subtitle { padding-left: 20px; padding-right: 20px; }
+    .hero-subtitle { margin-left: auto; margin-right: auto; }
+}
 </style>
 </head>
 
