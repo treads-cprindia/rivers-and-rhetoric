@@ -147,11 +147,17 @@
             position: relative;
         }
 
-        .legend {
+        .legend-wrap {
             position: absolute;
             top: 50%;
             left: 10px;
-            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        @media (min-width: 821px) { .legend-wrap .legend { width: fit-content; } }
+
+        .legend {
+            position: relative;
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -216,9 +222,8 @@
 
         /* --- DISCLAIMER --- */
         .disclaimer {
-            position: absolute;
-            bottom: 8px;
-            right: 10px;
+            position: relative;
+            margin: 10px 0 0 2px;
             font-family: 'Montserrat', sans-serif;
             font-style: normal;
             font-size: 10px;
@@ -226,8 +231,27 @@
             opacity: 0.65;
             letter-spacing: 0.2px;
             z-index: 10;
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        /* --- MAP CREDIT (bottom-right, quiet) --- */
+        .map-credit {
+            position: absolute;
+            bottom: 8px;
+            right: 10px;
+            z-index: 10;
+            white-space: nowrap;
             text-align: right;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.2px;
             line-height: 1.5;
+            color: #fbfaeb;
+            opacity: 0.5;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
         }
 
         /* --- HINT TEXT --- */
@@ -504,11 +528,13 @@
             #Indus_River *:not(.hit), #ganga *:not(.hit) { vector-effect: non-scaling-stroke; stroke-width: 3px !important; }
 
             /* legend and disclaimer sit below the map instead of over it */
+            .legend-wrap { display: contents; }
             .legend { position: static; transform: none; flex-direction: row; flex-wrap: wrap;
                       justify-content: center; gap: 8px 18px; margin: 10px 16px 0; animation: none; }
             .legend-title { display: none; }
             .legend-divider { display: block; flex: 0 0 100%; height: 0; margin: -2px 0; background: none; }
             .disclaimer { position: static; text-align: center; margin: 8px 0 12px; }
+            .map-credit { position: static; text-align: right; margin: 0 12px 14px; font-size: clamp(6.5px, 2.3vw, 9.5px); }
         }
     
         .credit { position: fixed; left: 0; right: 0; bottom: 6px; z-index: 2; text-align: center; pointer-events: none;
@@ -589,6 +615,7 @@
         .note-body p { font-size: 14px; line-height: 1.7; letter-spacing: 0.3px; margin-top: 12px; }
         .note-body p:first-child { margin-top: 0; }
         .note-body p.note-sign { text-align: center; margin-top: 22px; }
+        .note-body p.note-beta { column-span: all; text-align: center; margin-top: 22px; font-size: 11px; line-height: 1.6; letter-spacing: 0.3px; opacity: 0.5; }
 
         /* footer of the card: "scroll to read" until the end of the text, then the explore button takes its place */
         .note-foot { flex: none; position: relative; height: 66px; }
@@ -634,7 +661,9 @@
                     color: #fbfaeb; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4); }
         .note-hr { flex: none; width: 120px; height: 1px; margin: 16px auto 14px;
                    background: linear-gradient(to right, transparent, rgba(251, 250, 235, 0.6), transparent); }
-        .note-sub, .note-hr { filter: blur(calc(var(--p) * 7px)); opacity: calc(1 - var(--p) * 0.62); }
+        .note-author { flex: none; text-align: center; margin: 10px 0 0; font-family: 'Montserrat', sans-serif; font-size: clamp(12px, 3.3vw, 14px);
+                       font-weight: 500; letter-spacing: 0.08em; color: #fbfaeb; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4); }
+        .note-sub, .note-author, .note-hr { filter: blur(calc(var(--p) * 7px)); opacity: calc(1 - var(--p) * 0.62); }
         .note-body { padding: 4px 16px 26px 0; }
         .note-body p { font-family: 'Montserrat', sans-serif; font-size: clamp(14px, 3.8vw, 16px); font-weight: 400;
                        line-height: 1.75; letter-spacing: 0.3px; color: #fbfaeb; margin-top: 14px; }
@@ -681,7 +710,7 @@
 
 <div class="affil">
     <a class="affil-cpr" href="https://cprindia.org" target="_blank" rel="noopener" aria-label="Centre for Policy Research"><img alt="Centre for Policy Research" src='images/index-b64-03.png'></a>
-    <a class="affil-treads" href="#" aria-label="TREADS: Transboundary Rivers, Ecologies and Development Studies" onclick="return false;" style="cursor:default"><img alt="TREADS: Transboundary Rivers, Ecologies and Development Studies" src='images/index-b64-04.png'></a>
+    <a class="affil-treads" href="https://treads.org.in/" target="_blank" rel="noopener" aria-label="TREADS: Transboundary Rivers, Ecologies and Development Studies"><img alt="TREADS: Transboundary Rivers, Ecologies and Development Studies" src='images/index-b64-04.png'></a>
 </div>
 
 <div class="stage" id="stage">
@@ -696,6 +725,7 @@
             </header>
             <div class="note-card">
                 <p class="note-sub">The Production of Transboundary Politics and the Pursuit of Power</p>
+                <p class="note-author">Dr. Srinivas Chokkakula</p>
                 <div class="note-hr" aria-hidden="true"></div>
                 <div class="note-body" id="note-body" tabindex="0" aria-label="Introduction text">
                     <!-- NOTE-START -->
@@ -705,8 +735,7 @@
                     <p>The central premise is that these politics are not simply an external influence on water disputes. They can fundamentally shape how disputes emerge, recur, escalate and persist. River rhetorics around water offer enticing opportunities for political actors seeking authority and legitimacy. The political posturing and grandstanding of actors across multiple scales target constituencies, identities and sentiments in the pursuit of power&mdash;often seamlessly subsumed within larger subnational and national trans-territorial claims over rivers. The <a href="http://cess.ac.in/wp-content/uploads/2023/12/FINAL-for-WEB-Monograph-45_compressed.pdf" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">anatomy of asymmetries (power), antagonisms (territorial identity politics) and ambiguities (data, law and ecological characteristics)</a> in transboundary water disputes provides fertile political opportunity structures for these dynamics.</p>
                     <p>Transboundary river water governance is invariably embedded in these politics. On the other hand, these politics can also, and profoundly, bring attention to shared dependencies, mutual obligations and the need for cooperation. Understanding political rhetorics can thus help us understand both the emergence and mitigation of water conflicts. Such an understanding can inform the design of appropriate political and institutional interventions that complement and supplement legal responses.</p>
                     <p>In contrast to the visceral tendency to avoid or disengage from politicisation, the objective is to <a href="https://cprindia.org/journalarticles/interstate-water-disptues-perils-and-prospects-of-democratization/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">reimagine the antagonistic as agonistic and to constructively channel these dynamics towards progressive outcomes</a>. Such reframing enables us to identify spaces for dialogue, acknowledge competing interests and facilitate exchanges that can lead to negotiation and cooperation.</p>
-                    <p class="note-sign">&mdash; Srinivas Chokkakula</p>
-                    <p class="note-credit"><span class="cr-label">Research, Design &amp; GIS mapping:</span> <span class="cr-person"><span class="cr-name">Gargi Yadav</span> <span class="cr-par">(</span><a href="mailto:gargiy597@gmail.com">gargiy597@gmail.com</a><span class="cr-par">)</span></span> <span class="cr-amp">&amp;</span> <span class="cr-person"><span class="cr-name">Butool Naqvi</span> <span class="cr-par">(</span><a href="mailto:butoolnaqvi555@gmail.com">butoolnaqvi555@gmail.com</a><span class="cr-par">)</span></span></p>
+                    <p class="note-beta">This project is currently in its beta phase and is still a work in progress. We welcome your feedback and suggestions to help us improve it.</p>
                     </div>
                     <!-- NOTE-END -->
                 </div>
@@ -4985,6 +5014,7 @@
         </div>
 
         <!-- LEFT-SIDE LEGEND (overlaid on map) -->
+        <div class="legend-wrap">
         <div class="legend">
             <div class="legend-title">Legend</div>
             <div class="legend-item">
@@ -5010,8 +5040,12 @@
             </div>
         </div>
 
-        <!-- BOTTOM-RIGHT DISCLAIMER -->
+        <!-- DISCLAIMER (sits under the legend) -->
         <p class="disclaimer">Map is for visual representation only.<br>Not to scale.</p>
+        </div><!-- /.legend-wrap -->
+
+        <!-- BOTTOM-LEFT MAP CREDIT -->
+        <p class="map-credit">Data Compilation, Design &amp; Mapping: Gargi Yadav and Butool Naqvi</p>
 
     </div><!-- /.map-wrapper -->
     </section>
