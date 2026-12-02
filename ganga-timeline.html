@@ -949,7 +949,7 @@ button:hover { background: #111; }
 .page-credit a:hover { color: #555; }
 .page-credit .credit-mobile { display: none; }
 @media (max-width: 820px) {
-  .page-credit { padding: 40px 16px 28px; font-size: 10px; letter-spacing: .1px; }
+  .page-credit { padding: 40px 16px calc(80px + env(safe-area-inset-bottom, 0px)); font-size: 10px; letter-spacing: .1px; }
   .page-credit .credit-desktop { display: none; }
   .page-credit .credit-mobile { display: block; }
   .page-credit .credit-role { margin-bottom: 4px; }
