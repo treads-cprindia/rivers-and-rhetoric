@@ -618,12 +618,16 @@ button:hover { background: #111; }
 .start-btn:hover { background-color: #111; }
 
 .floating-info-btn {
-    position: fixed; bottom: 25px; right: 25px; background-color: #504f4f; opacity: 0.9; color: white;
-    border: none; border-radius: 30px; padding: 12px 24px; font-size: 0.9rem; font-family: var(--font-main);
-    font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    z-index: 9000; transition: transform 0.2s, background-color 0.2s; display: flex; align-items: center; gap: 8px;
+    position: fixed; bottom: 25px; right: 25px; background-color: #504f4f; opacity: 0.6; color: white;
+    border: none; border-radius: 30px; padding: 10px 20px; font-size: 11px; font-family: var(--font-main);
+    font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 9000; transition: opacity 0.5s ease, transform 0.2s, background-color 0.2s; display: flex; align-items: center; gap: 8px;
+    -webkit-tap-highlight-color: transparent;
 }
-.floating-info-btn:hover { background-color: #111; transform: translateY(-2px); }
+.floating-info-btn svg { width: 16px; height: 16px; flex: none; }
+.floating-info-btn:hover { background-color: #111; opacity: 1; transform: translateY(-2px); }
+/* once the reader scrolls past the hero, the button quietly settles into its fuller, clearer state */
+.floating-info-btn.past-hero { opacity: 0.95; }
 
 /* ANIMATIONS */
 @keyframes fadeDown {
@@ -659,6 +663,7 @@ button:hover { background: #111; }
 
     /* Legend button becomes a round icon; drawer fits small screens */
     .floating-info-btn { font-size: 0; gap: 0; padding: 13px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .floating-info-btn svg { width: 18px; height: 18px; }
     .slider-content { width: 92%; padding: 24px 18px; }
     .start-btn { margin-top: 28px; }
 
@@ -960,13 +965,26 @@ button:hover { background: #111; }
   .page-credit .credit-person a { overflow-wrap: anywhere; }
 }
 </style>
-<footer class="page-credit"><div class="credit-role">Contributor: Gargi Yadav</div></footer>
-<button id="reopenSliderBtn" class="floating-info-btn">
+<button id="reopenSliderBtn" class="floating-info-btn" aria-label="Open legend">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line>
     </svg>
     Open Legend
 </button>
+<script>
+(function () {
+    // the Legend button stays calm over the hero, then stands out once the reader scrolls past it
+    var btn = document.getElementById('reopenSliderBtn'), hero = document.querySelector('.hero-section');
+    if (!btn || !hero) return;
+    var set = function (past) { btn.classList.toggle('past-hero', past); };
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { set(!e[0].isIntersecting); }, { rootMargin: '-50% 0px 0px 0px' }).observe(hero);
+    } else {
+        var f = function () { set(hero.getBoundingClientRect().bottom < window.innerHeight * 0.5); };
+        window.addEventListener('scroll', f, { passive: true }); f();
+    }
+})();
+</script>
 
 <!-- The Large Slide-Out Legend Panel -->
 <div id="introSlider" class="slider-overlay">
